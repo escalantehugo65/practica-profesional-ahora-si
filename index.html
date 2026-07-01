@@ -1,9 +1,1015 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>HuertaFácil Formosa - Prototipo</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Iconos de Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --verde-principal: #2c5e3b;
+        --verde-claro: #8fbc8f;
+        --verde-fondo: #f4f9f4;
+      }
+      body {
+        background-color: var(--verde-fondo);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .navbar {
+        background-color: var(--verde-principal) !important;
+      }
+      .btn-verde {
+        background-color: var(--verde-principal);
+        color: white;
+      }
+      .btn-verde:hover {
+        background-color: #1e4228;
+        color: white;
+      }
+      .card-cultivo {
+        transition: transform 0.2s;
+      }
+      .card-cultivo:hover {
+        transform: translateY(-5px);
+      }
+      .seccion-app {
+        display: none;
+      }
+      .seccion-app.activa {
+        display: block;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand text-wrap" href="#" onclick="navegar('inicio')">
+          <i class="bi bi-tree-fill me-2"></i>HuertaFácil Formosa
+        </a>
+        <button
+          class="navbar-lg navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a
+                class="nav-link text-white ms-2"
+                href="#"
+                onclick="navegar('inicio')"
+                >Inicio</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white ms-2"
+                href="#"
+                onclick="navegar('tiendas')"
+                >Tiendas Botánicas</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white ms-2"
+                href="#"
+                onclick="navegar('minijuegos')"
+                >Trivia</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-white ms-2"
+                href="#"
+                onclick="navegar('consultas')"
+                >Consultar Jardinero</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0" id="nav-auth-btn">
+              <button
+                class="btn btn-light btn-sm w-100"
+                onclick="navegar('login')"
+              >
+                <i class="bi bi-person-circle me-1"></i>Ingresar
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container my-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+          <!-- ALERTA DE ROL -->
+          <div
+            id="alerta-usuario"
+            class="alert alert-info d-none mb-4 d-flex justify-content-between align-items-center"
+          >
+            <span id="texto-alerta"></span>
+            <button
+              class="btn btn-outline-danger btn-sm"
+              onclick="cerrarSesion()"
+            >
+              Cerrar Sesión
+            </button>
+          </div>
+
+          <!-- ================= SECCIÓN INICIO ================= -->
+          <section id="sec-inicio" class="seccion-app activa">
+            <div
+              class="p-4 p-md-5 mb-4 rounded text-white bg-dark position-relative overflow-hidden"
+              style="
+                background:
+                  linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                  url(&quot;https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80&quot;)
+                    center/cover;
+              "
+            >
+              <div class="col-md-8 px-0">
+                <h1 class="display-5 fw-bold">Tu huerta en Formosa</h1>
+                <p class="lead my-3">
+                  Guía práctica para cultivar alimentos nutritivos adaptados a
+                  las altas temperaturas de nuestra provincia. Disminuí gastos y
+                  mejorá tu alimentación.
+                </p>
+              </div>
+            </div>
+
+            <!-- Alerta de Clima Extremo -->
+            <div class="card border-warning mb-4 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title text-warning-emphasis">
+                  <i class="bi bi-exclamation-triangle-fill me-2"></i>Consejo
+                  para Temperaturas Extremas (Formosa)
+                </h5>
+                <p class="card-text">
+                  Durante los meses de verano, el sol formoseño puede quemar las
+                  hojas tiernas. Se recomienda usar **malla de media sombra (uno
+                  a cincuenta por ciento de filtración)**, regar exclusivamente
+                  a la tardecita o primera hora de la mañana para evitar que el
+                  agua se evapore rápido, y aplicar mantillo orgánico (paja o
+                  pasto seco) sobre la tierra para mantener las raíces frescas.
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón exclusivo para Jardineros -->
+            <div
+              id="zona-subir-contenido"
+              class="d-none card border-success mb-4 shadow-sm"
+            >
+              <div class="card-body">
+                <h5 class="card-title text-success">
+                  <i class="bi bi-cloud-arrow-up-fill me-2"></i>Zona del
+                  Jardinero: Compartir un Consejo
+                </h5>
+                <form id="form-contenido" onsubmit="subirConsejo(event)">
+                  <div class="mb-3">
+                    <textarea
+                      class="form-form-control w-100 p-2"
+                      id="input-consejo"
+                      rows="2"
+                      placeholder="Escribí un nuevo consejo o tip de cultivo para la comunidad..."
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-verde btn-sm">
+                    Subir Contenido
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Muro de Consejos Comunitarios -->
+            <div class="mb-4">
+              <h4 class="mb-3 text-success">Consejos de la Comunidad</h4>
+              <div id="muro-consejos" class="row g-3">
+                <!-- Se carga con JS -->
+              </div>
+            </div>
+
+            <!-- Listado de los 20 Cultivos Más Accesibles -->
+            <h3 class="mb-3 text-success">
+              Los 20 Cultivos más accesibles en Formosa
+            </h3>
+            <div
+              class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3"
+              id="contenedor-cultivos"
+            >
+              <!-- Se genera dinámicamente con JS -->
+            </div>
+          </section>
+
+          <!-- ================= SECCIÓN REGISTRO / LOGIN / RECUPERAR ================= -->
+          <section id="sec-login" class="seccion-app">
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <!-- Login -->
+                <div class="card shadow-sm p-4 mb-4" id="box-login">
+                  <h3 class="text-center text-success mb-4">Iniciar Sesión</h3>
+                  <form onsubmit="ejecutarLogin(event)">
+                    <div class="mb-3">
+                      <label class="form-label">Correo Electrónico</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="login-email"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Contraseña</label>
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="login-pass"
+                        required
+                      />
+                    </div>
+                    <button type="submit" class="btn btn-verde w-100 mb-3">
+                      Ingresar
+                    </button>
+                    <div class="d-flex justify-content-between text-sm">
+                      <a href="#" onclick="cambiarAuthBox('registro')"
+                        >Crear cuenta nueva</a
+                      >
+                      <a href="#" onclick="cambiarAuthBox('recuperar')"
+                        >¿Olvidaste tu contraseña?</a
+                      >
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Registro -->
+                <div class="card shadow-sm p-4 d-none mb-4" id="box-registro">
+                  <h3 class="text-center text-success mb-4">
+                    Registro de Usuario
+                  </h3>
+                  <form onsubmit="ejecutarRegistro(event)">
+                    <div class="mb-3">
+                      <label class="form-label">Nombre Completo</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="reg-nombre"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Correo Electrónico</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="reg-email"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Contraseña</label>
+                      <input
+                        type="password"
+                        class="form-control"
+                        id="reg-pass"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Tipo de Usuario (Rol)</label>
+                      <select class="form-select" id="reg-rol">
+                        <option value="normal">
+                          Usuario Normal (Solo preguntar)
+                        </option>
+                        <option value="jardinero">
+                          Jardinero (Compartir información)
+                        </option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 mb-3">
+                      Registrarse
+                    </button>
+                    <div class="text-center">
+                      <a href="#" onclick="cambiarAuthBox('login')"
+                        >¿Ya tenés cuenta? Logueate</a
+                      >
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Recuperar Contraseña -->
+                <div class="card shadow-sm p-4 d-none mb-4" id="box-recuperar">
+                  <h3 class="text-center text-success mb-4">
+                    Recuperar Contraseña
+                  </h3>
+                  <form onsubmit="ejecutarRecuperacion(event)">
+                    <p class="text-muted text-center small">
+                      Ingresá tu correo electrónico y te mostraremos tu
+                      contraseña simulando el envío de recuperación.
+                    </p>
+                    <div class="mb-3">
+                      <label class="form-label">Correo Electrónico</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="rec-email"
+                        required
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      class="btn btn-warning w-100 mb-3 text-dark"
+                    >
+                      Consultar Contraseña
+                    </button>
+                    <div class="text-center">
+                      <a href="#" onclick="cambiarAuthBox('login')"
+                        >Volver al Login</a
+                      >
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SECCIÓN TIENDAS DE BOTÁNICA ================= -->
+          <section id="sec-tiendas" class="seccion-app">
+            <h3 class="text-success mb-3">
+              Tiendas de Botánica en Formosa Capital
+            </h3>
+            <p class="text-muted">
+              Listado de comercios locales con sus respectivas valoraciones y
+              simulación de ubicación GPS.
+            </p>
+            <div class="row g-3" id="contenedor-tiendas">
+              <!-- Carga dinámica -->
+            </div>
+          </section>
+
+          <!-- ================= SECCIÓN MINIJUEGO (QUIZ) ================= -->
+          <section id="sec-minijuegos" class="seccion-app">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                <div class="card shadow-sm p-4">
+                  <h3 class="text-success mb-3 text-center">
+                    <i class="bi bi-controller me-2"></i>Trivia de la Huerta
+                  </h3>
+                  <p class="text-muted text-center">
+                    Demostrá lo que aprendiste sobre los cultivos y los cuidados
+                    necesarios bajo el clima de Formosa.
+                  </p>
+                  <hr />
+                  <div id="trivia-box">
+                    <!-- Carga dinámica con JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SECCIÓN CONSULTAR JARDINERO ================= -->
+          <section id="sec-consultas" class="seccion-app">
+            <h3 class="text-success mb-3">Consultar a un Jardinero Online</h3>
+            <p class="text-muted">
+              Si sos un usuario registrado, acá podés ver a los profesionales y
+              aficionados calificados listos para ayudarte.
+            </p>
+
+            <div class="row">
+              <!-- Lista de Jardineros -->
+              <div class="col-md-5 mb-4">
+                <div class="card shadow-sm">
+                  <div class="card-header bg-success text-white">
+                    Jardineros Activos
+                  </div>
+                  <div
+                    class="list-group list-group-flush"
+                    id="lista-jardineros-online"
+                  >
+                    <!-- Carga dinámica -->
+                  </div>
+                </div>
+              </div>
+              <!-- Ventana de Consulta -->
+              <div class="col-md-7">
+                <div class="card shadow-sm">
+                  <div
+                    class="card-header bg-secondary text-white"
+                    id="chat-header"
+                  >
+                    Seleccioná un jardinero para consultar
+                  </div>
+                  <div
+                    class="card-body"
+                    style="height: 250px; overflow-y: auto"
+                    id="chat-box"
+                  >
+                    <p class="text-muted text-center mt-5">
+                      Iniciá un diálogo seleccionando un perfil de la lista
+                      izquierda.
+                    </p>
+                  </div>
+                  <div class="card-footer">
+                    <form id="form-consulta" onsubmit="enviarConsulta(event)">
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="input-mensaje-consulta"
+                          placeholder="Escribí tu pregunta sobre la huerta..."
+                          disabled
+                          required
+                        />
+                        <button
+                          class="btn btn-verde"
+                          type="submit"
+                          id="btn-enviar-consulta"
+                          disabled
+                        >
+                          Preguntar
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+      <p class="mb-1 small">
+        &copy; 2026 HuertaFácil Formosa. Desarrollado por el Grupo N°8.
+      </p>
+      <p class="mb-0 text-muted extra-small" style="font-size: 0.8rem">
+        Prototipo académico - Instituto Politécnico Formosa.
+      </p>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- LÓGICA JAVASCRIPT (SISTEMA INTEGRADO) -->
+    <script>
+      // BASE DE DATOS INICIAL (Se guarda en localStorage si no existe)
+      const cultivosIniciales = [
+        {
+          nombre: "Acelga",
+          temp: "Resistente todo el año",
+          img: "https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?auto=format&fit=crop&w=400&q=80",
+          desc: "Se adapta muy bien. Requiere riego constante en semanas críticas de calor.",
+        },
+        {
+          nombre: "Zapallito Tronco",
+          temp: "Ideal primavera/verano",
+          img: "https://images.unsplash.com/photo-1594283187221-3957ccb7df6f?auto=format&fit=crop&w=400&q=80",
+          desc: "Mucha agua, crece rápido con la luz solar directa de Formosa.",
+        },
+        {
+          nombre: "Tomate Perita",
+          temp: "Primavera (proteger en enero)",
+          img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80",
+          desc: "Clave usar media sombra cuando el sol del mediodía es letal.",
+        },
+        {
+          nombre: "Lechuga",
+          temp: "Otoño/Invierno (mejor rendimiento)",
+          img: "https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?auto=format&fit=crop&w=400&q=80",
+          desc: "Buscar variedades de 'todo el año' y ponerlas a la sombra en verano.",
+        },
+        {
+          nombre: "Rúcula",
+          temp: "Todo el año (rápida cosecha)",
+          img: "https://images.unsplash.com/photo-1589134707204-7a35368a83dc?auto=format&fit=crop&w=400&q=80",
+          desc: "En veintiuno días ya podés cosechar. Ideal para cajones o macetas.",
+        },
+        {
+          nombre: "Pimiento (Morrón)",
+          temp: "Primavera/Verano",
+          img: "https://images.unsplash.com/photo-1563565080-1c3778227edf?auto=format&fit=crop&w=400&q=80",
+          desc: "Le encanta el calor, pero necesita suelo húmedo y acolchado orgánico.",
+        },
+        {
+          nombre: "Albahaca",
+          temp: "Verano puro",
+          img: "https://images.unsplash.com/photo-1608797178974-15b35a61d121?auto=format&fit=crop&w=400&q=80",
+          desc: "Excelente repelente de plagas natural para asociar con tus tomates.",
+        },
+        {
+          nombre: "Berenjena",
+          temp: "Primavera/Verano",
+          img: "https://images.unsplash.com/photo-1590379051402-9908da22d861?auto=format&fit=crop&w=400&q=80",
+          desc: "Soporta altas temperaturas siempre que tenga buena profundidad de tierra.",
+        },
+        {
+          nombre: "Cebollita de Verdeo",
+          temp: "Todo el año",
+          img: "https://images.unsplash.com/photo-1604152135912-04a022e23696?auto=format&fit=crop&w=400&q=80",
+          desc: "Infaltable en la cocina de Formosa. Es rústica y fácil de mantener.",
+        },
+        {
+          nombre: "Perejil",
+          temp: "Otoño/Primavera",
+          img: "https://images.unsplash.com/photo-1515291778393-2713f009b0b4?auto=format&fit=crop&w=400&q=80",
+          desc: "Prefiere semisombra. Sembrar cerca de estructuras o plantas altas.",
+        },
+        {
+          nombre: "Rabanito",
+          temp: "Todo el año",
+          img: "https://images.unsplash.com/photo-1593105541819-4ec4f31610e2?auto=format&fit=crop&w=400&q=80",
+          desc: "Crece en un mes. Perfecto para que los chicos arranquen a aprender.",
+        },
+        {
+          nombre: "Zanahoria",
+          temp: "Otoño/Invierno/Primavera",
+          img: "https://images.unsplash.com/photo-1444731961956-751ed90465a5?auto=format&fit=crop&w=400&q=80",
+          desc: "Requiere tierra suelta, profunda y libre de piedras para no deformarse.",
+        },
+        {
+          font: "Orégano",
+          nombre: "Orégano",
+          temp: "Todo el año",
+          img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=400&q=80",
+          desc: "Planta perenne que tolera la sequía mejor que otras aromáticas.",
+        },
+        {
+          nombre: "Zapallo Anco",
+          temp: "Primavera/Verano",
+          img: "https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=400&q=80",
+          desc: "Ocupa mucho espacio. Ideal para extender por los bordes del terreno.",
+        },
+        {
+          nombre: "Chaucha",
+          temp: "Primavera/Otoño",
+          img: "https://images.unsplash.com/photo-1567375699742-0fdbd5e90eb0?auto=format&fit=crop&w=400&q=80",
+          desc: "Aporta nitrógeno al suelo enriqueciéndolo para futuros cultivos.",
+        },
+        {
+          nombre: "Espinaca",
+          temp: "Otoño/Invierno",
+          img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80",
+          desc: "Sufre el calor intenso. Se siembra a la sombra a mitad de año.",
+        },
+        {
+          nombre: "Remolacha",
+          temp: "Otoño/Primavera",
+          img: "https://images.unsplash.com/photo-1533241242791-517f2b171612?auto=format&fit=crop&w=400&q=80",
+          desc: "Rica en nutrientes. El riego debe ser parejo para que no se agriete.",
+        },
+        {
+          nombre: "Batata",
+          temp: "Primavera/Verano",
+          img: "https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=400&q=80",
+          desc: "Excelente cobertura para el suelo que retiene la humedad ambiental.",
+        },
+        {
+          nombre: "Maíz Dulce",
+          temp: "Primavera/Verano",
+          img: "https://images.unsplash.com/photo-1551754625-705e04a49f9d?auto=format&fit=crop&w=400&q=80",
+          desc: "Necesita nutrientes y espacio. Funciona como barrera natural contra el viento.",
+        },
+        {
+          nombre: "Caléndula",
+          temp: "Todo el año",
+          img: "https://images.unsplash.com/photo-1588721528657-61cda5a3d7b8?auto=format&fit=crop&w=400&q=80",
+          desc: "Flor benéfica. Atrae polinizadores y aleja insectos dañinos de la huerta.",
+        },
+      ];
+
+      const tiendasIniciales = [
+        {
+          nombre: "Vivero Formosa",
+          rating: "Cuatro con ocho",
+          loc: "Av. Gutnisky 2500",
+          coords: "S veintiséis grados, O cincuenta y ocho grados",
+        },
+        {
+          nombre: "Botánica El Ceibo",
+          rating: "Cuatro con cinco",
+          loc: "Calle Rivadavia 420",
+          coords: "S veintiséis grados, O cincuenta y ocho grados",
+        },
+        {
+          nombre: "Verde Urbano Formosa",
+          rating: "Cuatro con dos",
+          loc: "Av. 25 de Mayo 1150",
+          coords: "S veintiséis grados, O cincuenta y ocho grados",
+        },
+      ];
+
+      const preguntasTrivia = [
+        {
+          q: "¿Cuál es el mejor momento para regar tu huerta en el verano formoseño?",
+          a: [
+            "Al mediodía",
+            "A la tarde o primera hora de la mañana",
+            "Cada tres días a cualquier hora",
+          ],
+          correcta: 1,
+        },
+        {
+          q: "¿Para qué sirve el uso de mantillo (pasto seco) sobre el suelo?",
+          a: [
+            "Para que quede lindo",
+            "Para evaporar el agua rápido",
+            "Para mantener las raíces frescas y conservar la humedad",
+          ],
+          correcta: 2,
+        },
+        {
+          q: "¿Qué cultivo es excelente repelente de plagas y socio del tomate?",
+          a: ["Albahaca", "Lechuga", "Zanahoria"],
+          correcta: 0,
+        },
+      ];
+
+      // Inicializar Datos Locales
+      if (!localStorage.getItem("usuarios")) {
+        localStorage.setItem(
+          "usuarios",
+          JSON.stringify([
+            {
+              nombre: "Carlos Jardinero",
+              email: "carlos@gmail.com",
+              pass: "1234",
+              rol: "jardinero",
+            },
+            {
+              nombre: "Ana Gomez",
+              email: "ana@gmail.com",
+              pass: "1234",
+              rol: "normal",
+            },
+          ]),
+        );
+      }
+      if (!localStorage.getItem("consejos")) {
+        localStorage.setItem(
+          "consejos",
+          JSON.stringify([
+            {
+              autor: "Carlos Jardinero",
+              texto:
+                "Recomiendo sembrar cebollita de verdeo usando los brotes que te sobran de la cocina, agarra enseguida acá en Formosa.",
+            },
+          ]),
+        );
+      }
+
+      let usuarioActual = null;
+      let jardineroSeleccionadoParaChat = null;
+      let triviaIndice = 0;
+
+      // EJECUCIÓN INICIAL AL CARGAR LA PÁGINA
+      window.onload = function () {
+        renderizarCultivos();
+        renderizarTiendas();
+        renderizarConsejos();
+        actualizarInterfazUsuario();
+        iniciarTrivia();
+        renderizarJardinerosConsultas();
+      };
+
+      // NAVEGACIÓN ENTRE SECCIONES (SPA Mínima)
+      function navegar(seccionId) {
+        document
+          .querySelectorAll(".seccion-app")
+          .forEach((sec) => sec.classList.remove("activa"));
+        document.getElementById("sec-" + seccionId).classList.add("activa");
+        // Cerrar menú móvil al clickear
+        const menu = document.getElementById("navbarNav");
+        if (menu.classList.contains("show")) {
+          new bootstrap.Collapse(menu).toggle();
+        }
+      }
+
+      // RENDERIZAR LOS 20 CULTIVOS
+      function renderizarCultivos() {
+        const container = document.getElementById("contenedor-cultivos");
+        container.innerHTML = "";
+        cultivosIniciales.forEach((c) => {
+          container.innerHTML += `
+                    <div class="col">
+                        <div class="card h-100 shadow-sm card-cultivo">
+                            <img src="${c.img}" class="card-img-top" alt="${c.nombre}" style="height: 160px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">${c.nombre}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted small"><i class="bi bi-calendar3 me-1"></i>${c.temp}</h6>
+                                <p class="card-text small text-secondary">${c.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        });
+      }
+
+      // RENDERIZAR LAS TIENDAS BOTÁNICAS
+      function renderizarTiendas() {
+        const container = document.getElementById("contenedor-tiendas");
+        container.innerHTML = "";
+        tiendasIniciales.forEach((t) => {
+          container.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm border-start border-success border-3">
+                            <div class="card-body">
+                                <h5 class="card-title text-success mb-1">${t.nombre}</h5>
+                                <div class="mb-2 text-warning">
+                                    <i class="bi bi-star-fill"></i> Valoración: ${t.rating}
+                                </div>
+                                <p class="mb-1 small"><i class="bi bi-geo-alt-fill me-1 text-danger"></i><strong>Dirección:</strong> ${t.loc}</p>
+                                <p class="text-muted extra-small mb-0"><i class="bi bi-pin-map me-1"></i>GPS Simulado: ${t.coords}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        });
+      }
+
+      // MANEJO DE CAJAS DE AUTENTICACIÓN
+      function cambiarAuthBox(tipo) {
+        document.getElementById("box-login").classList.add("d-none");
+        document.getElementById("box-registro").classList.add("d-none");
+        document.getElementById("box-recuperar").classList.add("d-none");
+        document.getElementById("box-" + tipo).classList.remove("d-none");
+      }
+
+      // CONTROL DE REGISTRO
+      function ejecutarRegistro(e) {
+        e.preventDefault();
+        const nombre = document.getElementById("reg-nombre").value;
+        const email = document.getElementById("reg-email").value;
+        const pass = document.getElementById("reg-pass").value;
+        const rol = document.getElementById("reg-rol").value;
+
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        if (usuarios.find((u) => u.email === email)) {
+          alert("Este correo electrónico ya se encuentra registrado.");
+          return;
+        }
+
+        usuarios.push({ nombre, email, pass, rol });
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        alert("¡Cuenta creada con éxito! Ya podés iniciar sesión.");
+        document.getElementById("box-registro").reset();
+        cambiarAuthBox("login");
+      }
+
+      // CONTROL DE LOGIN
+      function ejecutarLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const pass = document.getElementById("login-pass").value;
+
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        let user = usuarios.find((u) => u.email === email && u.pass === pass);
+
+        if (user) {
+          usuarioActual = user;
+          actualizarInterfazUsuario();
+          alert("¡Bienvenido/a " + user.nombre + "!");
+          document.getElementById("box-login").reset();
+          navegar("inicio");
+        } else {
+          alert("Credenciales incorrectas. Verificá tu correo o contraseña.");
+        }
+      }
+
+      // RECUPERAR CONTRASEÑA
+      function ejecutarRecuperacion(e) {
+        e.preventDefault();
+        const email = document.getElementById("rec-email").value;
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        let user = usuarios.find((u) => u.email === email);
+
+        if (user) {
+          alert(
+            "Simulador del Sistema: Tu contraseña registrada es: " + user.pass,
+          );
+        } else {
+          alert(
+            "El correo electrónico ingresado no coincide con ningún registro.",
+          );
+        }
+      }
+
+      // INTERFAZ DINÁMICA DE USUARIOS Y ROLES
+      function actualizarInterfazUsuario() {
+        const alerta = document.getElementById("alerta-usuario");
+        const btnAuth = document.getElementById("nav-auth-btn");
+        const zonaSubir = document.getElementById("zona-subir-contenido");
+
+        if (usuarioActual) {
+          alerta.classList.remove("d-none");
+          btnAuth.classList.add("d-none");
+          document.getElementById("texto-alerta").innerHTML =
+            `Sesión iniciada: <strong>${usuarioActual.nombre}</strong> <span class="badge bg-success ms-2">${usuarioActual.rol.toUpperCase()}</span>`;
+
+          // Habilitar subida si es jardinero
+          if (usuarioActual.rol === "jardinero") {
+            zonaSubir.classList.remove("d-none");
+          } else {
+            zonaSubir.classList.add("d-none");
+          }
+
+          // Habilitar campos de consulta si está logueado
+          document.getElementById("input-mensaje-consulta").disabled = false;
+          document.getElementById("btn-enviar-consulta").disabled = false;
+        } else {
+          alerta.classList.add("d-none");
+          btnAuth.classList.remove("d-none");
+          zonaSubir.classList.add("d-none");
+          document.getElementById("input-mensaje-consulta").disabled = true;
+          document.getElementById("btn-enviar-consulta").disabled = true;
+        }
+        renderizarJardinerosConsultas();
+      }
+
+      function cerrarSesion() {
+        usuarioActual = null;
+        actualizarInterfazUsuario();
+        alert("Sesión finalizada.");
+        navegar("inicio");
+      }
+
+      // JARDINERO SUBE CONTENIDO (CONSEJO)
+      function subirConsejo(e) {
+        e.preventDefault();
+        if (!usuarioActual || usuarioActual.rol !== "jardinero") return;
+
+        const texto = document.getElementById("input-consejo").value;
+        let consejos = JSON.parse(localStorage.getItem("consejos"));
+
+        consejos.unshift({ autor: usuarioActual.nombre, texto: texto });
+        localStorage.setItem("consejos", JSON.stringify(consejos));
+
+        document.getElementById("input-consejo").value = "";
+        renderizarConsejos();
+        alert("¡Consejo publicado en el inicio!");
+      }
+
+      function renderizarConsejos() {
+        const muro = document.getElementById("muro-consejos");
+        let consejos = JSON.parse(localStorage.getItem("consejos"));
+        muro.innerHTML = "";
+        consejos.forEach((c) => {
+          muro.innerHTML += `
+                    <div class="col-12">
+                        <div class="p-3 bg-white border rounded shadow-sm">
+                            <p class="mb-1 text-secondary">"${c.texto}"</p>
+                            <small class="text-success fw-bold"><i class="bi bi-person-badge me-1"></i>Por: ${c.autor}</small>
+                        </div>
+                    </div>
+                `;
+        });
+      }
+
+      // INTERACCIÓN DE CONSULTAS CON JARDINEROS (ONLINE)
+      function renderizarJardinerosConsultas() {
+        const lista = document.getElementById("lista-jardineros-online");
+        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+        let jardineros = usuarios.filter((u) => u.rol === "jardinero");
+
+        lista.innerHTML = "";
+        jardineros.forEach((j) => {
+          lista.innerHTML += `
+                    <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" onclick="seleccionarJardineroChat('${j.nombre}')">
+                        <div>
+                            <i class="bi bi-person-fill text-success me-2"></i>${j.nombre}
+                        </div>
+                        <span class="badge bg-success rounded-pill">Online</span>
+                    </button>
+                `;
+        });
+      }
+
+      function seleccionarJardineroChat(nombre) {
+        jardineroSeleccionadoParaChat = nombre;
+        document.getElementById("chat-header").innerText =
+          "Consultando a: " + nombre;
+        document.getElementById("chat-box").innerHTML =
+          `<p class="text-center text-muted small">Canal seguro abierto con ${nombre}. Enviá tu consulta abajo.</p>`;
+      }
+
+      function enviarConsulta(e) {
+        e.preventDefault();
+        if (!usuarioActual) {
+          alert("Debés iniciar sesión para realizar consultas.");
+          return;
+        }
+        if (!jardineroSeleccionadoParaChat) {
+          alert("Por favor, selecciona un jardinero de la lista izquierda.");
+          return;
+        }
+
+        const input = document.getElementById("input-mensaje-consulta");
+        const chatBox = document.getElementById("chat-box");
+
+        if (input.value.trim() === "") return;
+
+        // Mostrar el mensaje enviado
+        chatBox.innerHTML += `
+                <div class="text-end mb-2">
+                    <span class="bg-success text-white p-2 rounded d-inline-block small">${input.value}</span>
+                    <div class="extra-small text-muted" style="font-size:0.75rem;">Vos</div>
+                </div>
+            `;
+
+        // Respuesta automática simulada del experto
+        const consultaTexto = input.value.toLowerCase();
+        input.value = "";
+
+        setTimeout(() => {
+          let respuesta =
+            "¡Hola! Qué buena pregunta. Te sugiero que revises nuestra guía de cultivos principales en la pantalla de inicio para ver las necesidades de riego de esa variedad.";
+          if (
+            consultaTexto.includes("calor") ||
+            consultaTexto.includes("sol") ||
+            consultaTexto.includes("verano")
+          ) {
+            respuesta =
+              "Totalmente clave cuidar el cultivo del sol. Asegurate de armar una estructura simple con malla de media sombra para el mediodía.";
+          } else if (
+            consultaTexto.includes("riego") ||
+            consultaTexto.includes("agua")
+          ) {
+            respuesta =
+              "El riego en nuestra zona debe ser abundante pero sin inundar, siempre en horarios donde baje la temperatura solar.";
+          }
+
+          chatBox.innerHTML += `
+                    <div class="text-start mb-2">
+                        <span class="bg-light text-dark border p-2 rounded d-inline-block small">${respuesta}</span>
+                        <div class="extra-small text-muted" style="font-size:0.75rem;">${jardineroSeleccionadoParaChat}</div>
+                    </div>
+                `;
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 1000);
+      }
+
+      // MINIJUEGOS (QUIZ BÁSICO)
+      function iniciarTrivia() {
+        triviaIndice = 0;
+        mostrarPreguntaTrivia();
+      }
+
+      function mostrarPreguntaTrivia() {
+        const box = document.getElementById("trivia-box");
+        if (triviaIndice >= preguntasTrivia.length) {
+          box.innerHTML = `
+                    <div class="text-center p-3">
+                        <i class="bi bi-trophy-fill text-warning display-4"></i>
+                        <h4 class="mt-3 text-success">¡Completaste la trivia con éxito!</h4>
+                        <p class="small text-muted">Validaste tus conocimientos básicos para iniciar tu huerta en la provincia.</p>
+                        <button class="btn btn-sm btn-outline-success" onclick="iniciarTrivia()">Reiniciar Trivia</button>
+                    </div>
+                `;
+          return;
+        }
+
+        let p = preguntasTrivia[triviaIndice];
+        let opcionesHtml = "";
+        p.a.forEach((opcion, i) => {
+          opcionesHtml += `<button class="btn btn-outline-secondary w-100 text-start my-1 btn-sm" onclick="verificarRespuestaTrivia(${i})">${opcion}</button>`;
+        });
+
+        box.innerHTML = `
+                <div class="mb-2"><span class="badge bg-success">Pregunta ${triviaIndice + 1} de ${preguntasTrivia.length}</span></div>
+                <h5 class="mb-3">${p.q}</h5>
+                <div class="d-grid gap-1">
+                    ${opcionesHtml}
+                </div>
+            `;
+      }
+
+      function verificarRespuestaTrivia(indiceSeleccionado) {
+        let p = preguntasTrivia[triviaIndice];
+        if (indiceSeleccionado === p.correcta) {
+          alert("¡Correcto! Excelente deducción.");
+        } else {
+          alert(
+            "Incorrecto. Te sugerimos repasar los consejos de la pantalla principal.",
+          );
+        }
+        triviaIndice++;
+        mostrarPreguntaTrivia();
+      }
+    </script>
+  </body>
 </html>
